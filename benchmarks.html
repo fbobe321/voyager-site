@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmarks — Voyager</title>
+<meta name="description" content="The Voyager Reconstruction Challenge (Voyager-RC): a versioned benchmark that scores how much of a neural system can be reconstructed, on independent equivalence categories — output, functional, mechanistic, learning, memory, robustness, efficiency.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Voyager <span>·</span> Brain Reconstruction Research</a>
+    <nav class="primary" aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="methods.html">Methods</a></li>
+        <li><a href="results.html">Results</a></li>
+        <li><a href="benchmarks.html" aria-current="page">Benchmarks</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+  <h1>The Voyager Reconstruction Challenge</h1>
+  <p class="lead">A versioned, open benchmark (working name <strong>Voyager-RC</strong>) that measures
+  how much of a neural generating system can be reconstructed from realistic measurements — scored
+  on independent levels that are <strong>never collapsed into one deceptive number</strong>.</p>
+
+  <div class="note">
+    The benchmark exists to <strong>expose the difference between apparent success and genuine
+    reconstruction</strong>. It ships as a downloadable <strong>local evaluator only</strong>: there
+    is no hosted leaderboard, and we do not fake a blind one.
+  </div>
+
+  <h2>Three levels, scored separately</h2>
+  <p>Every task reports these independently — a model can pass one and fail another:</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Level</th><th>Question</th></tr></thead>
+      <tbody>
+        <tr><td><strong>E1 — Output</strong></td><td>Does it reproduce withheld observations? (correlation / nRMSE / spike-distance)</td></tr>
+        <tr><td><strong>E2 — Functional</strong></td><td>Does it behave like the reference under <em>genuinely novel</em> conditions — new stimuli, perturbations, learning, retention, forgetting? Held-out <em>stimulus</em>, not a repeat.</td></tr>
+        <tr><td><strong>E3 — Mechanistic</strong></td><td>Does it recover identifiable hidden mechanisms (connectivity, E/I, time constants, plasticity rule, hidden states) — <em>only</em> where the reference mechanism is known? Otherwise <span class="badge na">not evaluable</span>, never 0 or 1.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Equivalence categories</h2>
+  <p>A task's score is a multidimensional profile across these categories — there is no single global
+  score on the main board:</p>
+  <div class="grid">
+    <div class="card"><h3>Output</h3><p>Reproduces withheld observations at the measured resolution.</p></div>
+    <div class="card"><h3>Functional</h3><p>Matches the reference under novel stimuli and perturbations.</p></div>
+    <div class="card"><h3>Mechanistic</h3><p>Recovers identifiable hidden mechanisms, where ground truth exists.</p></div>
+    <div class="card"><h3>Learning</h3><p>Acquires associations through its own rule; scored before <em>and</em> after learning.</p></div>
+    <div class="card"><h3>Memory</h3><p>Retention, forgetting, interference, and recovery over time.</p></div>
+    <div class="card"><h3>Robustness</h3><p>Holds up across seeds, conditions, and cross-subject tests, with uncertainty.</p></div>
+    <div class="card"><h3>Efficiency</h3><p>Compute and resource cost of producing the reconstruction.</p></div>
+  </div>
+
+  <h2>Tiers</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Tier</th><th>What it tests</th></tr></thead>
+      <tbody>
+        <tr><td><strong>T0 sanity</strong></td><td>Small linear / integrate-and-fire systems, near-full observation; parameter recovery up to symmetry.</td></tr>
+        <tr><td><strong>T1 hidden-state</strong></td><td>Small recurrent spiking/rate circuits, short-term plasticity, intracellular calcium; sparse / pooled / noisy observation.</td></tr>
+        <tr><td><strong>T2 multimodal</strong></td><td>An observation ladder (population → fMRI → +structure → +ephys → +calcium); the marginal value of each modality. Structural constraints are deliberately noisy/incomplete.</td></tr>
+        <tr><td><strong>T3 learning &amp; memory</strong></td><td>Acquisition / retention / forgetting / interference / recovery; a correct-stationary-but-wrong-learning model must be distinguishable.</td></tr>
+        <tr><td><strong>T4 cross-architecture</strong></td><td>Reconstruct with the <em>wrong</em> model family; report which probes detect the mismatch.</td></tr>
+        <tr><td><strong>T5 biological</strong></td><td>Recorded neurons / pairs / circuits / human fMRI; E3 credit only for independently measured mechanisms. fMRI prediction ≠ microscopic reconstruction.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Task families (current)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Family</th><th>What it discriminates</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Voyager-RC-SYN</strong></td><td>Synthetic reconstruction (T0/T1/T3): output ≠ internal; genuine learning transfers where output-prediction does not.</td></tr>
+        <tr><td><strong>Voyager-RC-FLY-STRUCT</strong></td><td>Fly reference reproduction — null fails, discriminates; E2/E3 not evaluable (reproduction ≠ reconstruction).</td></tr>
+        <tr><td><strong>Voyager-RC-FLY-LEARN</strong></td><td>Separates genuine learning from a documented-output predictor: the output-predictor passes E1 but fails E2 on a private novel association.</td></tr>
+        <tr><td><strong>Voyager-RC-FLY-PLASTICITY</strong></td><td>Four tasks scored on three levels; a unidirectional rule correctly fails the bidirectional and held-out discriminators; anti-gaming flags padded complexity.</td></tr>
+        <tr><td><strong>Voyager-RC-HUMAN-NEURON</strong></td><td>Human-neuron electrical task: adaptation generalizes out-of-distribution; E3 not evaluable.</td></tr>
+        <tr><td><strong>Voyager-RC-HUMAN-CALCIUM</strong></td><td>Separates electrical-only from calcium-fit recovery of a slow hidden state (held-out biological, n=1, qualified).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Integrity</h2>
+  <ul>
+    <li><strong>Three partitions:</strong> public train / public dev-validation / hidden private test
+    (hidden references, stimuli, perturbations, learning experiences).</li>
+    <li><strong>No parameter leakage:</strong> no initialization from truth, no reading hidden params
+    via the evaluator, no tuning on the private test. A leakage test ships with the evaluator.</li>
+    <li><strong>Uncertainty required:</strong> independent held-out references, multiple seeds and
+    conditions, bootstrap confidence intervals; effect sizes, not just p-values.</li>
+    <li><strong>Versioned:</strong> dataset / task / evaluator / scoring versions are independent;
+    published historical results keep their exact versions. No silent score rewrites, no moving
+    goalposts.</li>
+  </ul>
+
+  <div class="note warn">
+    <strong>Scope statement.</strong> The benchmark documentation states plainly: <strong>synthetic
+    reconstruction ≠ real biological reconstruction</strong>, and no optional composite score may ever
+    imply "percent of a mind".
+  </div>
+
+  <p class="sans" style="font-size:0.9rem;">Full specification in the repository:
+  <code>docs/Voyager_RC_SPEC.md</code>.</p>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Voyager — Voyager.</strong> Independent research. No
+    institutional affiliation is claimed.</p>
+    <p>Local evaluator only. No hosted leaderboard. Synthetic reconstruction is not biological
+    reconstruction.</p>
+  </div>
+</footer>
+</body>
+</html>

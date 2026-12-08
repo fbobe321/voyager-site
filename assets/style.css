@@ -1,0 +1,208 @@
+/* Voyager — Voyager
+   Single stylesheet for the static site. No JS, no external fonts, no trackers.
+   Design goals: scientifically credible, readable, responsive, accessible. */
+
+:root {
+  --ink:        #1b2127;   /* body text */
+  --ink-soft:   #44515e;   /* secondary text */
+  --ink-faint:  #6b7784;   /* captions */
+  --paper:      #fbfaf7;   /* page background */
+  --panel:      #ffffff;   /* card background */
+  --rule:       #e3e1da;   /* hairlines */
+  --accent:     #2d6a7e;   /* muted teal — links, headings accent */
+  --accent-dk:  #1f4a59;
+
+  /* Evidence-classification colors (used consistently on every page) */
+  --ev-synth:   #8a6d1f;   /* synthetic_validation      */
+  --ev-synth-bg:#f6efd9;
+  --ev-bio:     #1f5aa8;   /* held-out biological prediction */
+  --ev-bio-bg:  #e2ecf9;
+  --ev-neg:     #9c2a2a;   /* negative / failed         */
+  --ev-neg-bg:  #f7e3e1;
+  --ev-na:      #55606b;   /* not_evaluable             */
+  --ev-na-bg:   #eceef0;
+  --ev-repro:   #3a6b63;   /* reproduced reference (non-biological) */
+  --ev-repro-bg:#e4efec;
+
+  --maxw: 46rem;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+/* ---- Layout ---- */
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 1.25rem; }
+main  { padding: 2.5rem 0 4rem; }
+
+/* Links */
+a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+a:hover { color: var(--accent-dk); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+/* ---- Header / nav ---- */
+.site-header {
+  border-bottom: 1px solid var(--rule);
+  background: var(--panel);
+}
+.site-header .wrap {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 0.5rem 1.5rem; padding-top: 1rem; padding-bottom: 1rem;
+}
+.brand {
+  font-weight: bold; font-size: 1.1rem; color: var(--ink);
+  text-decoration: none; letter-spacing: 0.01em; white-space: nowrap;
+}
+.brand span { color: var(--accent); }
+nav.primary { margin-left: auto; }
+nav.primary ul {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 0.25rem 1rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 0.92rem;
+}
+nav.primary a { text-decoration: none; color: var(--ink-soft); padding: 0.15rem 0; }
+nav.primary a[aria-current="page"] { color: var(--accent-dk); font-weight: 600; border-bottom: 2px solid var(--accent); }
+
+/* ---- Headings ---- */
+h1, h2, h3 { line-height: 1.25; color: var(--ink); }
+h1 { font-size: 1.95rem; margin: 0 0 0.75rem; }
+h2 { font-size: 1.4rem; margin: 2.25rem 0 0.75rem; padding-top: 0.5rem; border-top: 1px solid var(--rule); }
+h3 { font-size: 1.12rem; margin: 1.5rem 0 0.4rem; }
+.lead { font-size: 1.18rem; color: var(--ink-soft); margin: 0 0 1.5rem; }
+
+p, ul, ol { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.3rem; }
+li { margin: 0.3rem 0; }
+small { color: var(--ink-faint); }
+
+/* System sans for UI-ish blocks */
+.sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+
+/* ---- Hero (home) ---- */
+.hero { padding: 1rem 0 0.5rem; }
+.hero h1 { font-size: 2.3rem; }
+
+/* ---- Callout / note boxes ---- */
+.note {
+  border: 1px solid var(--rule); border-left: 4px solid var(--accent);
+  background: var(--panel); border-radius: var(--radius);
+  padding: 1rem 1.15rem; margin: 1.5rem 0;
+}
+.note.warn { border-left-color: var(--ev-neg); }
+.note.warn strong { color: var(--ev-neg); }
+.note p:last-child, .note ul:last-child { margin-bottom: 0; }
+.note h3 { margin-top: 0; }
+
+/* Placeholder marker (contact, author — user fills verified details) */
+.placeholder {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 0.9rem; color: var(--ink-faint);
+  background: #f3f1ea; border: 1px dashed #c9c5ba; border-radius: 4px;
+  padding: 0.1rem 0.45rem; white-space: nowrap;
+}
+
+/* ---- Evidence badges ---- */
+.badge {
+  display: inline-block;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 0.72rem; font-weight: 600; line-height: 1.4;
+  letter-spacing: 0.02em; text-transform: uppercase;
+  padding: 0.08rem 0.45rem; border-radius: 999px; white-space: nowrap;
+  border: 1px solid transparent;
+}
+.badge.synth { color: var(--ev-synth); background: var(--ev-synth-bg); border-color: #e4d39a; }
+.badge.bio   { color: var(--ev-bio);   background: var(--ev-bio-bg);   border-color: #bcd2ee; }
+.badge.neg   { color: var(--ev-neg);   background: var(--ev-neg-bg);   border-color: #e9bdba; }
+.badge.na    { color: var(--ev-na);    background: var(--ev-na-bg);    border-color: #d4d8dc; }
+.badge.repro { color: var(--ev-repro); background: var(--ev-repro-bg); border-color: #bcd6cf; }
+
+/* ---- Result cards ---- */
+.result {
+  border: 1px solid var(--rule); border-radius: var(--radius);
+  background: var(--panel); padding: 1.1rem 1.25rem; margin: 1.25rem 0;
+}
+.result.negative { border-color: #e4b6b2; background: #fdf7f6; }
+.result header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; margin-bottom: 0.4rem; }
+.result .expid {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem; font-weight: 700; color: var(--accent-dk);
+}
+.result h3 { margin: 0; font-size: 1.05rem; }
+.result dl { margin: 0.5rem 0 0; }
+.result dt {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em;
+  color: var(--ink-faint); margin-top: 0.6rem;
+}
+.result dd { margin: 0.1rem 0 0; }
+.result dd.limits { color: var(--ink-soft); }
+
+/* ---- Tables ---- */
+.tablewrap { overflow-x: auto; margin: 1rem 0 1.5rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+     font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink-faint); }
+
+/* ---- Card grid (home links, workstreams) ---- */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.card {
+  border: 1px solid var(--rule); border-radius: var(--radius);
+  background: var(--panel); padding: 1rem 1.1rem;
+}
+.card h3 { margin-top: 0; }
+.card p:last-child { margin-bottom: 0; }
+
+/* Code */
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+code { background: #f0eee7; padding: 0.08rem 0.3rem; border-radius: 3px; }
+pre {
+  background: #1f2730; color: #e8eaed; padding: 0.9rem 1.1rem;
+  border-radius: var(--radius); overflow-x: auto; font-size: 0.85rem; line-height: 1.5;
+}
+pre code { background: none; padding: 0; color: inherit; }
+
+/* Evidence legend strip */
+.legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin: 1rem 0 0; font-size: 0.85rem; }
+.legend .badge { margin-right: 0.3rem; }
+
+/* ---- Footer ---- */
+.site-footer {
+  border-top: 1px solid var(--rule); background: var(--panel);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 0.85rem; color: var(--ink-faint);
+}
+.site-footer .wrap { padding-top: 1.5rem; padding-bottom: 2rem; }
+.site-footer a { color: var(--ink-soft); }
+.site-footer p { margin: 0.3rem 0; }
+
+/* Skip link for accessibility */
+.skip {
+  position: absolute; left: -999px; top: 0;
+  background: var(--accent); color: #fff; padding: 0.5rem 1rem; z-index: 10;
+}
+.skip:focus { left: 0; }
+
+/* Reduced motion respect (no animations used, but set intent) */
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+@media (max-width: 40rem) {
+  body { font-size: 1rem; }
+  .hero h1 { font-size: 1.85rem; }
+  h1 { font-size: 1.6rem; }
+  nav.primary { margin-left: 0; width: 100%; }
+}

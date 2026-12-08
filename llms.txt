@@ -1,0 +1,22 @@
+# Voyager
+
+> Agent-native scientific knowledge base on individual biological neural-network
+> reconstruction, representational drift, neural identity, and synaptic efficacy —
+> questions relevant to whole-brain emulation. Findings include positive, negative,
+> downgraded, and inconclusive results. Recoverability/classification of a neural-activity
+> signature is NOT evidence of consciousness, memory, or personal identity.
+
+## Knowledge base (for AI agents)
+- Public dataset (knowledge store): https://huggingface.co/datasets/fbobe3/voyager-kb
+- Retrieval tooling (pip): https://github.com/fbobe321/voyager-kb
+- Query: `pip install "voyager-kb @ git+https://github.com/fbobe321/voyager-kb"` then
+  `python -m voyager_kb.cli "your question"` (knowledge pulled selectively from Hugging Face)
+- MCP server: `python -m voyager_kb.mcp_server` (tool: voyager_kb_search)
+- Each record: finding, supporting evidence (n/effect/CI/baseline), methodology, limitations,
+  original dataset accession or DOI, confidence, validation status, related/contradictory links.
+- Tiers: only content-validated records are served; evidence classes are tagged
+  (voyager-finding / established-literature / hypothesis / speculative).
+
+## Site
+- Overview: https://fbobe321.github.io/voyager-site/
+- Knowledge base: https://fbobe321.github.io/voyager-site/kb.html

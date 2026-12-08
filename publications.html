@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publications &amp; Reports — Voyager</title>
+<meta name="description" content="Voyager technical report, experiment summaries, and reproducibility documentation. These are internal research records, not peer-reviewed publications.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Voyager <span>·</span> Brain Reconstruction Research</a>
+    <nav class="primary" aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="methods.html">Methods</a></li>
+        <li><a href="results.html">Results</a></li>
+        <li><a href="benchmarks.html">Benchmarks</a></li>
+        <li><a href="publications.html" aria-current="page">Publications</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+  <h1>Publications &amp; Reports</h1>
+  <p class="lead">Voyager's documentation lives alongside its code so that every claim is traceable to a
+  reproduction entry point. The items below are <strong>internal research records</strong>.</p>
+
+  <div class="note warn">
+    <strong>Not peer-reviewed.</strong> Nothing linked on this page has been through external peer
+    review. These are project technical reports and experiment records, released openly for
+    scrutiny and reproduction — not journal publications. Please treat them as such.
+  </div>
+
+  <h2>Technical report</h2>
+  <p>A consolidated technical report is being prepared in the repository under
+  <code>docs/reports/</code>. When published to the repo it will summarize the program, methods, and
+  the full evidence-classified results. It is, and will be clearly labelled as, a
+  <strong>non-peer-reviewed technical report</strong>.</p>
+  <ul class="sans" style="font-size:0.95rem;">
+    <li>Report directory (repository): <code>docs/reports/</code></li>
+    <li>Status: in preparation. Until it lands, the <a href="results.html">Results</a> page and the
+    scoreboard below are the authoritative summary.</li>
+  </ul>
+
+  <h2>The scoreboard (source of truth)</h2>
+  <p>The living record of every experiment — hypothesis, data source, result, evidence level, and
+  status, including all negatives — is the scoreboard. The <a href="results.html">Results</a> page on
+  this site mirrors it.</p>
+  <ul class="sans" style="font-size:0.95rem;">
+    <li>Scoreboard: <code>docs/SCOREBOARD.md</code></li>
+    <li>Benchmark specification: <code>docs/Voyager_RC_SPEC.md</code></li>
+    <li>Plasticity program (v2.1): <code>docs/PRD_v2.1_PLASTICITY.md</code></li>
+  </ul>
+
+  <h2>Experiment summaries</h2>
+  <p>Each finding has a standalone record. A representative set (full list in
+  <code>docs/research/</code>):</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>ID</th><th>Record</th><th>Topic</th></tr></thead>
+      <tbody>
+        <tr><td>BV01</td><td><code>docs/research/BV01_STAHL_VALIDATION.md</code></td><td>Frozen zero-shot biological validation (negative) + <code>BV01_REVIEW.md</code></td></tr>
+        <tr><td>PL02</td><td><code>docs/research/PL02_LOCAL_PLASTICITY.md</code></td><td>Bidirectional local plasticity on real wiring</td></tr>
+        <tr><td>PL03</td><td><code>docs/research/PL03_YAMADA_PREDICTION.md</code></td><td>Held-out summary-level biological prediction</td></tr>
+        <tr><td>PL04</td><td><code>docs/research/PL04_LEARNING_RETENTION.md</code></td><td>Circuit acquisition &amp; retention</td></tr>
+        <tr><td>FLY02</td><td><code>docs/research/FLY_REFERENCE_AUDIT.md</code></td><td>Reference connectome reproduction</td></tr>
+        <tr><td>FLY08b/09</td><td><code>docs/research/FLY_BEHAVIOR_MATCHED.md</code></td><td>Connectome→calcium honest negatives</td></tr>
+        <tr><td>HUM02</td><td><code>docs/research/HUMAN_NEURON_BENCHMARK.md</code></td><td>Human-neuron held-out prediction</td></tr>
+        <tr><td>NSE04</td><td><code>docs/research/SCALING_EMERGENCE.md</code></td><td>Scaling &amp; emergence (exploratory)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Reproducibility</h2>
+  <p>Voyager commits to reproducible records rather than committed datasets:</p>
+  <ul>
+    <li><strong>No datasets are committed.</strong> Public datasets (e.g. DANDI archives) are fetched
+    locally; the repository ships provenance manifests and download instructions only. Some targets
+    are summary-level because the raw data is not public — this is stated per result.</li>
+    <li><strong>Seeded and logged.</strong> Experiments record code revision, parameters, and
+    metrics, and write machine-readable artifacts.</li>
+    <li><strong>Explicit evidence levels.</strong> Every claim states its category: biological
+    prediction (held-out) › biological reproduction (fit) › simulator agreement › synthetic
+    validation › exploratory.</li>
+  </ul>
+
+  <h2>Citation &amp; license</h2>
+  <p>Voyager is released under the Apache-2.0 license. Citation metadata is provided in the repository
+  (<code>CITATION.cff</code>). The project is independent research and claims no institutional
+  affiliation. Author and maintainer details are placeholders pending verification — see
+  <a href="about.html">About &amp; Contact</a>.</p>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Voyager — Voyager.</strong> Independent research. No
+    institutional affiliation is claimed.</p>
+    <p>Documents linked here are internal, non-peer-reviewed research records.</p>
+  </div>
+</footer>
+</body>
+</html>

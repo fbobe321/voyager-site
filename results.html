@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results — Voyager</title>
+<meta name="description" content="Voyager results mirror the project scoreboard: each finding carries an experiment ID, hypothesis, method, data source, primary metric, evidence classification, limitations, and a reproduction entry point — including the BV01 negative.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Voyager <span>·</span> Brain Reconstruction Research</a>
+    <nav class="primary" aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="methods.html">Methods</a></li>
+        <li><a href="results.html" aria-current="page">Results</a></li>
+        <li><a href="benchmarks.html">Benchmarks</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+  <h1>Results</h1>
+  <p class="lead">A reviewed selection of findings, mirroring the project's internal scoreboard. Each
+  carries an explicit evidence classification. Negative and null results are included on equal
+  footing — they are permanent scientific records.</p>
+
+  <div class="note warn">
+    <strong>Read this first.</strong> <strong>No result below demonstrates reconstruction of a real
+    brain.</strong> Every mechanistic (E3) result is on <em>synthetic</em> systems, where the ground
+    truth is known. Biological results are held-out <em>prediction</em>, not mechanistic validation.
+    Several biological targets are <strong>summary-level</strong> (digitized from published figures,
+    because the raw data is not public) or <strong>data-blocked</strong> (the recording needed to
+    decide the question does not exist publicly). These caveats are stated per result and are
+    load-bearing, not boilerplate.
+  </div>
+
+  <h2>Evidence classification</h2>
+  <div class="legend sans">
+    <span><span class="badge synth">synthetic validation</span> known ground truth; tests the method, not biology</span>
+    <span><span class="badge bio">held-out biological prediction</span> predicts real data not used to fit</span>
+    <span><span class="badge neg">negative / failed</span> prediction did not hold — preserved</span>
+    <span><span class="badge na">E3 not evaluable</span> no independent mechanism to check against</span>
+    <span><span class="badge repro">reproduced reference</span> re-implements a published reference model — not a biological result</span>
+  </div>
+  <p class="sans" style="font-size:0.9rem; color:var(--ink-faint); margin-top:0.75rem;">
+  Equivalence levels: <strong>E1</strong> output · <strong>E2</strong> functional ·
+  <strong>E3</strong> mechanistic (scored separately, never collapsed).</p>
+
+  <!-- ============ HEADLINE NEGATIVE ============ -->
+  <h2>Headline negative result</h2>
+
+  <article class="result negative">
+    <header>
+      <span class="expid">BV01</span>
+      <span class="badge neg">failed prediction (preserved)</span>
+      <span class="badge synth">synthetic validation</span>
+      <span class="badge na">E3 biological not evaluable</span>
+    </header>
+    <h3>A frozen plasticity rule does <em>not</em> predict a published compartment-graded plasticity
+    gradient</h3>
+    <dl>
+      <dt>Hypothesis</dt>
+      <dd>The frozen, unified plasticity rule (no refitting) predicts, zero-shot, the proximal→distal
+      gradient and valence-dependent sign reversal of release-plasticity reported by Stahl et al.
+      2022 along mushroom-body γ compartments.</dd>
+      <dt>Method</dt>
+      <dd>Zero-shot scoring of the frozen rule (an integrity guard fails loudly if any parameter
+      drifts) against seven pre-specified questions, with baselines, a two-pathway alternative, and
+      bootstrap uncertainty. Independently reviewed.</dd>
+      <dt>Data source</dt>
+      <dd>Stahl et al. 2022 compartment gradient, <strong>summary-level</strong> target digitized
+      from the publication (the associated Dryad deposit was verified non-public).</dd>
+      <dt>Primary metric</dt>
+      <dd>Spatial-gradient slope. Required: negative, monotone. Model: slope ≈ +0.035, non-monotone;
+      bootstrap P(slope&lt;0)=0.00. <strong>Direction, magnitude, gradient, and the held-out aversive
+      reversal all FAIL</strong>; numerical stability passes; against simpler models it is a tie (all
+      fail); summary data cannot separate it from the two-pathway alternative.</dd>
+      <dt>Evidence classification</dt>
+      <dd><span class="badge neg">negative</span> &mdash; preserved, independently confirmed. Biological
+      claim level: held-out biological prediction (summary-level) at best; E3 biological not evaluable.</dd>
+      <dt class="limits">Limitations &amp; root cause</dt>
+      <dd class="limits">Localizes a specific wrong assumption: the same uncalibrated anatomical
+      contact count sets <em>both</em> the read-out weight and the magnitude/sign proxy, so the
+      non-monotone bouton geometry cannot produce a monotone gradient without changing the rule.
+      Summary-level only; auto-upgrades to raw fidelity if the Stahl raw data becomes public.</dd>
+      <dt>Reproduce</dt>
+      <dd><code>experiments/EXP-BV01/run_bv01.py</code> · record:
+      <code>docs/research/BV01_STAHL_VALIDATION.md</code> · review:
+      <code>docs/research/BV01_REVIEW.md</code></dd>
+    </dl>
+  </article>
+
+  <p>We put this result first on purpose. A frozen prediction that fails, and that pinpoints why,
+  is exactly the kind of outcome the program is built to surface.</p>
+
+  <!-- ============ SYNTHETIC RECONSTRUCTION ============ -->
+  <h2>Synthetic reconstruction: output ≠ internal equivalence</h2>
+
+  <article class="result">
+    <header>
+      <span class="expid">TC03b</span>
+      <span class="badge synth">synthetic validation</span>
+    </header>
+    <h3>Near-perfect output can coexist with weak internal recovery</h3>
+    <dl>
+      <dt>Hypothesis / method</dt>
+      <dd>On synthetic networks with known ground truth, test whether a pooled (BOLD-like) read-out
+      that reproduces held-out output also recovers internal connectivity and hidden time constants.
+      Five networks, held-out, with uncertainty.</dd>
+      <dt>Data source</dt><dd>Synthetic 4-population + hidden-calcium generators (ground truth known).</dd>
+      <dt>Primary metric</dt>
+      <dd>Held-out output 0.97±0.01; functional 0.71±0.08; <strong>internal connectivity W 0.41±0.10,
+      calcium τ error 45%±50%</strong> — output equivalence does not imply internal equivalence.</dd>
+      <dt>Evidence classification</dt><dd><span class="badge synth">synthetic validation</span> (robust across networks).</dd>
+      <dt class="limits">Limitations</dt><dd class="limits">Synthetic only; demonstrates a dissociation in principle, says nothing directly about a biological brain.</dd>
+      <dt>Reproduce</dt><dd><code>docs/research/RECONSTRUCTION_IDENTIFIABILITY.md</code></dd>
+    </dl>
+  </article>
+
+  <article class="result">
+    <header>
+      <span class="expid">TC04</span>
+      <span class="badge synth">synthetic validation</span>
+    </header>
+    <h3>A wrong model family can fake stationary equivalence</h3>
+    <dl>
+      <dt>Hypothesis / method</dt>
+      <dd>Reconstruct a spiking + plasticity system with the wrong model family (a neural-mass model)
+      and ask which probe exposes the mismatch.</dd>
+      <dt>Data source</dt><dd>Synthetic (known mechanism).</dd>
+      <dt>Primary metric</dt>
+      <dd>Generalizes on stationary output (0.97) yet <strong>fails on the learned pathway</strong> —
+      the mismatch is exposed only by a learning/perturbation probe, not by activity fit alone.</dd>
+      <dt>Evidence classification</dt><dd><span class="badge synth">synthetic validation</span> (behaviour ≠ mechanism).</dd>
+      <dt class="limits">Limitations</dt><dd class="limits">Synthetic; a demonstration about probes, not a biological result.</dd>
+      <dt>Reproduce</dt><dd><code>docs/research/WRONG_MODEL_RECONSTRUCTION.md</code></dd>
+    </dl>
+  </article>
+
+  <!-- ============ FLY CONNECTOME & PLASTICITY ============ -->
+  <h2>Fly connectome &amp; plasticity</h2>
+
+  <article class="result">
+    <header>
+      <span class="expid">FLY02</span>
+      <span class="badge repro">reproduced reference</span>
+    </header>
+    <h3>Reproducing published whole-brain fly activity</h3>
+    <dl>
+      <dt>Hypothesis / method</dt>
+      <dd>Reproduce the published sugar-receptor activation of a whole-brain <em>Drosophila</em>
+      connectome simulation (LIF, ~127,400 neurons).</dd>
+      <dt>Data source</dt><dd>Shiu et al. reference connectome model.</dd>
+      <dt>Primary metric</dt>
+      <dd>~416k spikes / 30 trials (published &gt;400k); sugar neurons most active; identical spike
+      counts across independent backends.</dd>
+      <dt>Evidence classification</dt><dd>Reproduced reference simulation — <strong>not</strong> reconstruction of a fly brain.</dd>
+      <dt class="limits">Limitations</dt><dd class="limits">Reproduction establishes a faithful substrate; it is not an independent biological prediction.</dd>
+      <dt>Reproduce</dt><dd><code>docs/research/FLY_REFERENCE_AUDIT.md</code></dd>
+    </dl>
+  </article>
+
+  <article class="result">
+    <header>
+      <span class="expid">PL02</span>
+      <span class="badge synth">synthetic validation</span>
+      <span class="badge na">E3 biological not evaluable</span>
+    </header>
+    <h3>Bidirectional, magnitude-dependent plasticity on the real wiring</h3>
+    <dl>
+      <dt>Hypothesis / method</dt>
+      <dd>Does a local three-factor rule on the real KC→MBON connectome produce both potentiation and
+      depression, dependent on synaptic magnitude and gated by dopamine?</dd>
+      <dt>Data source</dt><dd>Shiu connectome mushroom-body sub-circuit (real wiring); biologically-motivated rule, not fitted to biology.</dd>
+      <dt>Primary metric</dt>
+      <dd>Produces both signs (619 up / 94 down) where fixed, Hebbian, STDP, and unidirectional rules
+      cannot; dopamine-gated; passes locality, no-backprop, stability, and reproducibility checks.</dd>
+      <dt>Evidence classification</dt><dd><span class="badge synth">synthetic validation</span>; E3 biological not evaluable.</dd>
+      <dt class="limits">Limitations</dt><dd class="limits">Computational learning with biologically-motivated rules; <strong>not</strong> fit to or validated against biological plasticity (that is PL03/BV01).</dd>
+      <dt>Reproduce</dt><dd><code>docs/research/PL02_LOCAL_PLASTICITY.md</code></dd>
+    </dl>
+  </article>
+
+  <article class="result">
+    <header>
+      <span class="expid">PL03</span>
+      <span class="badge bio">held-out biological prediction (summary-level)</span>
+    </header>
+    <h3>A genuine, non-circular held-out prediction — qualified</h3>
+    <dl>
+      <dt>Hypothesis / method</dt>
+      <dd>Fit the rule only on the cAMP/LTD arm of Yamada et al. 2024, then predict the held-out
+      cGMP/LTP arm's paired-pulse-ratio direction — a cross-second-messenger prediction not used in
+      fitting.</dd>
+      <dt>Data source</dt><dd>Yamada et al. 2024 <strong>summary scalars</strong> (N=5–7; no raw data public).</dd>
+      <dt>Primary metric</dt>
+      <dd>Predicted PPR direction = decrease; observed −25%, inside the analytic band [−87, −12]%.
+      Honest caveat: the arm <em>sign</em> is Yamada's mechanism, encoded via the receptor hook, not
+      predicted de novo.</dd>
+      <dt>Evidence classification</dt><dd><span class="badge bio">held-out biological prediction</span> — summary-level, qualified (milestone "M3 partial").</dd>
+      <dt class="limits">Limitations</dt><dd class="limits">Summary-level only; small N; credit given only for the stated Yamada mechanism.</dd>
+      <dt>Reproduce</dt><dd><code>docs/research/PL03_YAMADA_PREDICTION.md</code></dd>
+    </dl>
+  </article>
+
+  <article class="result">
+    <header>
+      <span class="expid">PL04</span>
+      <span class="badge synth">synthetic validation</span>
+      <span class="badge na">E3 biological not evaluable</span>
+    </header>
+    <h3>A connectome circuit acquires and retains an association — via its own local rule</h3>
+    <dl>
+      <dt>Hypothesis / method</dt>
+      <dd>Does the real-wiring circuit acquire and retain a conditioned association with no global
+      backprop, and is it specific to the conditioned stimulus?</dd>
+      <dt>Data source</dt><dd>Shiu connectome γ1pedc compartment; local rule; 3 seeds.</dd>
+      <dt>Primary metric</dt>
+      <dd>Acquires conditioned-stimulus depression in the correct direction; specificity 6–10× over
+      control; no-backprop verified. <strong>Honest negatives preserved:</strong> no intrinsic
+      forgetting, no extinction in this compartment.</dd>
+      <dt>Evidence classification</dt><dd><span class="badge synth">synthetic validation</span>; E3 biological not evaluable.</dd>
+      <dt class="limits">Limitations</dt><dd class="limits">Computational learning on real wiring; matching a real fly needs compartment-resolved recordings (data-blocked).</dd>
+      <dt>Reproduce</dt><dd><code>docs/research/PL04_LEARNING_RETENTION.md</code></dd>
+    </dl>
+  </article>
+
+  <article class="result negative">
+    <header>
+      <span class="expid">FLY08b / FLY09</span>
+      <span class="badge bio">held-out biological prediction</span>
+      <span class="badge neg">honest negative</span>
+    </header>
+    <h3>Connectome structure alone does not predict recorded fly calcium here</h3>
+    <dl>
+      <dt>Hypothesis / method</dt>
+      <dd>Does an anatomically-registered, fixed (zero-free-parameter) forward model predict recorded
+      whole-brain fly calcium better than matched nulls?</dd>
+      <dt>Data source</dt><dd>Shiu connectome vs public DANDI calcium recordings (streamed).</dd>
+      <dt>Primary metric</dt>
+      <dd>No improvement over null (e.g. ρ −0.065 vs scrambled-null −0.164, p=0.87). A positive
+      control (the sugar→SEZ pathway) works, proving the negative is real, not a broken pipeline.</dd>
+      <dt>Evidence classification</dt><dd><span class="badge neg">honest negative</span>, independently verified.</dd>
+      <dt class="limits">Limitations &amp; diagnosis</dt><dd class="limits">Root cause is a condition/behaviour mismatch and mis-specified drive, not registration — the binding gap is a stimulus-locked public recording with adequate signal-to-noise.</dd>
+      <dt>Reproduce</dt><dd><code>docs/research/FLY_BEHAVIOR_MATCHED.md</code> · <code>docs/research/FLY_PREDICTION_DIAGNOSIS.md</code></dd>
+    </dl>
+  </article>
+
+  <!-- ============ HUMAN NEURON ============ -->
+  <h2>Human-neuron validation</h2>
+
+  <article class="result">
+    <header>
+      <span class="expid">HUM02 / HUM02b</span>
+      <span class="badge bio">held-out biological prediction</span>
+      <span class="badge na">E3 not evaluable</span>
+    </header>
+    <h3>An adaptation mechanism generalizes out-of-distribution on real human neurons</h3>
+    <dl>
+      <dt>Hypothesis / method</dt>
+      <dd>Fit neuron models in one regime; test on held-out, higher-drive stimulation of real human
+      neurons. Does adaptation (adaptive-exponential) generalize where simpler models do not?</dd>
+      <dt>Data source</dt><dd>Public human patch-seq recordings (DANDI 000023).</dd>
+      <dt>Primary metric</dt>
+      <dd>Out-of-distribution voltage error favors the adaptation model 4/4 cells (CI excludes zero);
+      in-range there is no advantage. The effect is real but out-of-distribution-only, not blanket.</dd>
+      <dt>Evidence classification</dt><dd><span class="badge bio">held-out biological prediction</span>; E3 not evaluable (no independent mechanism ground truth).</dd>
+      <dt class="limits">Limitations</dt><dd class="limits">Small cell counts; an electrical-criterion prediction, not a mechanistic reconstruction. A related class-conditioning test (HUM09b) was underpowered and null.</dd>
+      <dt>Reproduce</dt><dd><code>docs/research/HUMAN_NEURON_BENCHMARK.md</code> · <code>docs/research/HUMAN_NEURON_GENERALITY.md</code></dd>
+    </dl>
+  </article>
+
+  <!-- ============ SCALING ============ -->
+  <h2>Scaling &amp; emergence (exploratory)</h2>
+
+  <article class="result">
+    <header>
+      <span class="expid">NSE04</span>
+      <span class="badge na">exploratory scaling</span>
+    </header>
+    <h3>Dynamics are set by wiring structure, not by size</h3>
+    <dl>
+      <dt>Hypothesis / method</dt>
+      <dd>Do connectome-constrained networks produce dynamics beyond degree- and E/I-matched nulls, as
+      a function of scale?</dd>
+      <dt>Data source</dt><dd>FlyWire/Shiu connectome vs matched nulls; up to ~30,000-node runs, multiple seeds.</dd>
+      <dt>Primary metric</dt>
+      <dd>Matched nulls never ignite; the real connectome ignites conditionally (depends on captured
+      recurrent core, not node count) and when it does, 10–13 of 14 signatures separate it from the
+      strongest null. <strong>Negatives preserved</strong> at smaller N.</dd>
+      <dt>Evidence classification</dt><dd><span class="badge na">exploratory scaling</span> — no claim about emergent cognition.</dd>
+      <dt class="limits">Limitations</dt><dd class="limits">Exploratory measurement; full-connectome effect is single-instance (direction only).</dd>
+      <dt>Reproduce</dt><dd><code>docs/research/SCALING_EMERGENCE.md</code></dd>
+    </dl>
+  </article>
+
+  <div class="note">
+    <strong>The complete record.</strong> This page is a reviewed selection. The full, living
+    scoreboard — every experiment, including those not shown here, with their evidence levels and
+    negatives — is maintained in the repository at <code>docs/SCOREBOARD.md</code>, which is the
+    source of truth this page mirrors.
+  </div>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Voyager — Voyager.</strong> Independent research. No
+    institutional affiliation is claimed.</p>
+    <p>No result on this site demonstrates reconstruction of a real brain. Synthetic results test
+    methods; biological results are held-out prediction. Negatives are permanent records.</p>
+  </div>
+</footer>
+</body>
+</html>

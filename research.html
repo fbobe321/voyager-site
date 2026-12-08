@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research — Voyager</title>
+<meta name="description" content="Voyager research workstreams: fly connectome, neuron and synapse models, dopamine plasticity, learning and memory, human-neuron validation, benchmarks, and scaling — distinguishing ongoing work from demonstrated findings.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Voyager <span>·</span> Brain Reconstruction Research</a>
+    <nav class="primary" aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html" aria-current="page">Research</a></li>
+        <li><a href="methods.html">Methods</a></li>
+        <li><a href="results.html">Results</a></li>
+        <li><a href="benchmarks.html">Benchmarks</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+  <h1>Research</h1>
+  <p class="lead">Voyager runs several workstreams in parallel. Below, each is marked as
+  <strong>demonstrated</strong> (a specific, evaluated finding exists — see
+  <a href="results.html">Results</a>) or <strong>ongoing</strong> (actively in progress, not yet a
+  confirmed finding). Nothing here is a claim of having reconstructed a brain.</p>
+
+  <div class="note">
+    <strong>Reading the labels.</strong> "Demonstrated" means a documented experiment with a null
+    predictor, baseline, uncertainty, and an explicit evidence classification. It does
+    <em>not</em> mean a biological brain was reconstructed. Most mechanistic (E3) findings are
+    <span class="badge synth">synthetic validation</span>; biological results are held-out
+    <em>prediction</em>, not mechanistic proof.
+  </div>
+
+  <h2>Fly connectome reconstruction</h2>
+  <p><strong>Demonstrated.</strong> We reproduce a published whole-brain <em>Drosophila</em>
+  connectome simulation (~127,400 neurons, ~14.7M edges) and its reference activity bit-for-bit
+  across backends, and we profile its compute cost. Reproducing a reference simulation is
+  <em>not</em> reconstruction of a fly brain — it establishes a faithful, shared substrate for the
+  experiments that follow.</p>
+
+  <h2>Neuron &amp; synapse models</h2>
+  <p><strong>Demonstrated (biological prediction) and ongoing.</strong> Single-neuron models
+  (leaky integrate-and-fire, adaptive-exponential, Hodgkin–Huxley-class) are fitted on one protocol
+  and tested on held-out stimulation of real human neurons. A recurring finding: an adaptation
+  mechanism generalizes out-of-distribution where simpler models fail, but adds no advantage
+  in-range — and no single synaptic mechanism we tested fully explains the structured residual in
+  human short-term plasticity. Identifiability — which internal parameters a given measurement can
+  and cannot pin down — is an ongoing theme.</p>
+
+  <h2>Dopamine-gated plasticity</h2>
+  <p><strong>Demonstrated (synthetic) with one confirmed biological negative.</strong> On the real
+  mushroom-body wiring, a local three-factor rule produces bidirectional, magnitude-dependent,
+  neuromodulator-gated synaptic change, and we test which mechanisms are necessary by ablation. One
+  frozen, zero-shot prediction of a published compartment-graded plasticity gradient
+  <strong>failed</strong> (experiment BV01, independently reviewed) — a result we keep prominent
+  because it localizes a specific wrong modeling assumption. See
+  <a href="results.html">Results</a>.</p>
+
+  <h2>Learning &amp; memory</h2>
+  <p><strong>Demonstrated (synthetic) and ongoing.</strong> A connectome-constrained
+  mushroom-body circuit acquires and retains a conditioned association through its own local rule
+  (no global backprop per experience), with specificity to the conditioned stimulus. Honest limits
+  are preserved: the local rule has no intrinsic forgetting, and the learned read-out does not yet
+  track reward versus punishment cleanly. Whether these computational dynamics match a real fly's
+  requires compartment-resolved recordings we do not have — that validation is
+  <strong>data-blocked</strong>.</p>
+
+  <h2>Human-neuron validation</h2>
+  <p><strong>Demonstrated (biological prediction, qualified) and ongoing.</strong> Using public
+  human patch-seq and organoid datasets, we test whether model neurons predict held-out responses of
+  real human neurons, and whether a slow hidden state (e.g. a calcium time constant) requires
+  calcium measurement to recover. Several of these tests are n=1 or underpowered, and are labelled
+  as such. No human-to-fly parameter transfer is performed.</p>
+
+  <h2>Benchmarks</h2>
+  <p><strong>Ongoing (v0.1 released locally).</strong> The <a href="benchmarks.html">Voyager
+  Reconstruction Challenge</a> packages validated experiments as versioned tasks scored on three
+  independent equivalence levels, each with a null predictor and baselines. It ships as a local
+  evaluator only — there is no hosted leaderboard.</p>
+
+  <h2>Scaling &amp; emergence</h2>
+  <p><strong>Ongoing / exploratory.</strong> We expand connectome-constrained networks and ask
+  whether dynamics change with scale. So far the firing regime appears set by wiring structure rather
+  than raw size, and matched null networks that preserve degree and excitation/inhibition ratios do
+  not reproduce the real connectome's dynamics — these are exploratory scaling measurements, not
+  claims about emergent cognition.</p>
+
+  <div class="note">
+    <strong>Across every workstream:</strong> a synthetic success is a test of methods, not evidence
+    about a biological brain. We hold these apart deliberately. The <a href="results.html">Results</a>
+    page carries the evidence classification for each finding.
+  </div>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Voyager — Voyager.</strong> Independent research. No
+    institutional affiliation is claimed.</p>
+    <p>Results mirror the project's internal scoreboard and research records. Synthetic results are
+    not evidence of biological reconstruction.</p>
+  </div>
+</footer>
+</body>
+</html>

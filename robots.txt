@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fbobe321.github.io/voyager-site/sitemap.xml

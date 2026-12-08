@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methods — Voyager</title>
+<meta name="description" content="Voyager methods: connectome-constrained simulation, spiking neural networks, calcium and electrical observation models, parameter inference, local plasticity rules, held-out validation, and falsification.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Voyager <span>·</span> Brain Reconstruction Research</a>
+    <nav class="primary" aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="methods.html" aria-current="page">Methods</a></li>
+        <li><a href="results.html">Results</a></li>
+        <li><a href="benchmarks.html">Benchmarks</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+  <h1>Methods</h1>
+  <p class="lead">A short account of how Voyager builds models and — the harder part — how it decides
+  whether a model has actually recovered anything.</p>
+
+  <h2>Connectome-constrained simulation</h2>
+  <p>Circuit models are wired from a published connectome rather than a free-parameter network: the
+  connections, their signs (excitatory/inhibitory), and the cell identities come from the reference
+  anatomy. We reproduce the reference simulation faithfully first, and verify identical results
+  across independent backends, so that any later deviation is attributable to a deliberate change,
+  not an implementation artifact. A caveat we state consistently: an anatomical contact count is
+  <em>not</em> a calibrated functional synaptic strength.</p>
+
+  <h2>Spiking neural networks (SNNs)</h2>
+  <p>Neurons are simulated as spiking units — leaky integrate-and-fire, adaptive-exponential, and
+  Hodgkin–Huxley-class models — chosen so that mechanism (e.g. spike-frequency adaptation) is
+  explicit and can be ablated. Model complexity is justified only when a simpler baseline is shown to
+  be insufficient on held-out data; a more complex model does not win by default.</p>
+
+  <h2>Observation models: calcium &amp; electrical</h2>
+  <p>Real recordings do not observe synaptic weights or hidden states directly. We model the
+  <em>measurement</em> explicitly — calcium indicators with their own slow dynamics, electrical/MUA
+  signals, pooled population signals (e.g. BOLD-like read-outs) — so that a reconstruction is scored
+  against what an instrument could actually see, not against privileged internal variables. Which
+  measurement recovers which mechanism is itself a research question (for example, an intracellular
+  calcium time constant unidentifiable from current-clamp can be recovered by optical calcium).</p>
+
+  <h2>Parameter inference</h2>
+  <p>Offline parameter fitting is kept strictly separate from in-circuit learning. Where we infer
+  parameters, we report identifiability: symmetries and equivalent parameterizations are accounted
+  for, and a parameter that the data cannot constrain is reported with its uncertainty rather than a
+  falsely confident point estimate.</p>
+
+  <h2>Local plasticity rules</h2>
+  <p>Learning uses local, biologically-motivated rules — three-factor (pre-activity × eligibility ×
+  neuromodulator) synaptic change, with receptor-dependent sign and dopamine gating — applied on the
+  real circuit wiring. No global backpropagation is used per experience. Rules are constrained to be
+  local, neuromodulator-gated, and numerically stable, and we test which of these ingredients are
+  <em>necessary</em> by removing them one at a time.</p>
+
+  <h2>Held-out validation</h2>
+  <p>Every claim is tested on data not used to build the model. We insist on held-out
+  <em>stimulus</em> (not a repeat of a seen stimulus), independent reference systems, multiple
+  seeds, and multiple conditions. Each task declares a null predictor, one or more baselines, a
+  metric with direction and units, and a defensible ceiling (or raw performance with uncertainty if
+  no ceiling exists). Effect sizes and confidence intervals are reported, not just p-values.</p>
+
+  <h2>Falsification</h2>
+  <p>The point of the program is to find out what is <em>not</em> recoverable. We design probes that
+  would expose a wrong model — novel stimuli, perturbations, learning and forgetting, measurement
+  swaps — and we run frozen, zero-shot predictions that can fail. When a prediction fails, the
+  negative is recorded permanently and its root cause is localized; negatives are not quietly
+  dropped or re-tuned away. A failed prediction that pinpoints a wrong assumption is a successful
+  experiment.</p>
+
+  <div class="note warn">
+    <strong>The governing constraint.</strong> A model that reproduces every achievable recording can
+    still have the wrong internal machinery. Output or functional equivalence on synthetic data is
+    never reported as biological reconstruction. This distinction is enforced on the
+    <a href="results.html">Results</a> page through explicit evidence classification.
+  </div>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Voyager — Voyager.</strong> Independent research. No
+    institutional affiliation is claimed.</p>
+    <p>Results mirror the project's internal scoreboard and research records. Synthetic results are
+    not evidence of biological reconstruction.</p>
+  </div>
+</footer>
+</body>
+</html>

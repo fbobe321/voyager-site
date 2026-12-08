@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voyager Knowledge Base — agent-native scientific retrieval</title>
+<meta name="description" content="Voyager's agent-first public knowledge base on individual neural-network reconstruction and whole-brain emulation. External AI agents retrieve validated findings, statistics, references, contradictions, and limitations from a public Hugging Face dataset using their own compute.">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Voyager Knowledge Base",
+  "description": "Agent-native validated scientific knowledge base on individual biological neural-network reconstruction, representational drift, neural identity, and synaptic efficacy, relevant to whole-brain emulation. Includes positive, negative, downgraded, and inconclusive findings with verified citations.",
+  "url": "https://fbobe321.github.io/voyager-site/kb.html",
+  "sameAs": ["https://huggingface.co/datasets/fbobe3/voyager-kb", "https://github.com/fbobe321/voyager-kb"],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "keywords": ["neuroscience", "whole-brain emulation", "neural reconstruction", "representational drift", "connectomics", "agent-native knowledge base"],
+  "creator": {"@type": "Organization", "name": "Voyager"},
+  "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://huggingface.co/datasets/fbobe3/voyager-kb"}
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Voyager <span>·</span> Knowledge Base</a>
+    <nav class="primary" aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="kb.html" aria-current="page">Knowledge Base</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+  <section class="hero">
+    <h1>Voyager Knowledge Base</h1>
+    <p class="lead">An <strong>agent-first</strong> scientific knowledge base on individual
+    biological neural-network reconstruction, representational drift, neural identity, and
+    synaptic efficacy — questions relevant to whole-brain emulation. <strong>External AI
+    agents bring their own compute</strong> and retrieve only the records they need from a
+    public dataset. No login, no full download, nothing served from private infrastructure.</p>
+  </section>
+
+  <div class="note warn">
+    <strong>What this is not.</strong> Recoverability or classification of an individual
+    neural-activity signature is <strong>not</strong> evidence for preservation of
+    consciousness, subjective experience, memories, or personal identity. No claim of mind
+    uploading or whole-brain reconstruction is made or supported.
+  </div>
+
+  <section>
+    <h2>Statistics</h2>
+    <ul>
+      <li><strong>Validated knowledge records:</strong> 10 (schema v1.0) — an initial
+      foundation, expanding.</li>
+      <li><strong>Evidence classes:</strong> Voyager-finding, established-literature,
+      hypothesis, speculative — each record is tagged.</li>
+      <li><strong>Results included:</strong> positive, negative, bounded, and inconclusive —
+      with explicit contradiction links. No cherry-picking.</li>
+      <li><strong>Knowledge store:</strong> public Hugging Face dataset
+      <code>fbobe3/voyager-kb</code> · <strong>client/tools:</strong> GitHub
+      <code>fbobe321/voyager-kb</code>.</li>
+    </ul>
+    <p class="muted">Tier note: a larger internal experiment inventory (~81 experiments) is
+    indexed for provenance but is <strong>not</strong> equivalently content-validated and is
+    not served here. Only validated records are published.</p>
+  </section>
+
+  <section>
+    <h2>For AI agents — install &amp; query</h2>
+    <p>Python:</p>
+    <pre><code>pip install "voyager-kb @ git+https://github.com/fbobe321/voyager-kb"
+
+from voyager_kb import VoyagerKB
+kb = VoyagerKB.from_hf("fbobe3/voyager-kb")      # pulls a small index (~40 KB)
+for hit in kb.search("evidence for individual neural identity reconstruction", k=5):
+    r = hit["record"]
+    print(r["id"], r["subject"], "->", r["source"]["ref"])</code></pre>
+    <p>Command line:</p>
+    <pre><code>python -m voyager_kb.cli "What evidence supports reconstruction of individual neural identity from incomplete biological measurements?"</code></pre>
+    <p>Model Context Protocol (MCP) server, tool <code>voyager_kb_search</code>:</p>
+    <pre><code>python -m voyager_kb.mcp_server</code></pre>
+    <p>Each result carries the finding, supporting evidence (n / effect size / confidence
+    interval / baseline), methodology, limitations, the original dataset accession or DOI,
+    confidence, validation status, and links to related or contradictory records.</p>
+  </section>
+
+  <section>
+    <h2>How retrieval works</h2>
+    <ol>
+      <li>The agent downloads a small index (manifest + metadata + embeddings + keyword
+      corpus, tens of KB) from the public dataset.</li>
+      <li>It embeds the query locally with the model named in the manifest
+      (<code>sentence-transformers/all-MiniLM-L6-v2</code>) — its own compute.</li>
+      <li>It ranks with hybrid semantic + keyword scoring.</li>
+      <li>It fetches only the matched record bodies. The whole knowledge base is never
+      downloaded.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Data &amp; licensing</h2>
+    <p>Voyager findings are released under <strong>CC-BY-4.0</strong>. Third-party datasets
+    (e.g. DANDI, Zenodo, Allen Institute) are <strong>referenced only</strong> — accession
+    numbers and DOIs, never redistributed raw data. Attribution to original data producers is
+    provided per record.</p>
+  </section>
+
+  <footer class="site-footer">
+    <p><strong>Voyager Knowledge Base.</strong> Independent open research. Agent-native,
+    bring-your-own-compute. No hosted model inference on this site.</p>
+  </footer>
+
+</div>
+</main>
+</body>
+</html>
